@@ -55,3 +55,4 @@ research/**/outputs/
 *.avi
 *.mov
 *.zip
+backend/data/
