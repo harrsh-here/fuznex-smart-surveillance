@@ -1,0 +1,48 @@
+# Version control
+.git
+.github
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Python generated files
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+
+# Virtual environments
+.venv
+venv
+**/.venv
+**/venv
+
+# Model files
+**/*.onnx
+**/*.pt
+**/*.pth
+**/*.weights
+
+# Surveillance recordings
+**/*.mp4
+**/*.avi
+**/*.mkv
+**/*.mov
+
+# Local databases
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# Credentials
+**/*.pem
+**/*.key
+
+# Editor configuration
+.vscode
+.idea
+
+# Research artifacts not required for this build
+research/

@@ -1,0 +1,19 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+
+    image: fuznex-tests:1.1
+
+    init: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    network_mode: none
+
+    restart: "no"
