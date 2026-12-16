@@ -5,7 +5,8 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN python -m pip install --no-cache-dir "numpy>=1.26,<3"
+# Install lightweight test dependencies
+RUN python -m pip install --no-cache-dir "numpy>=1.26,<3" "python-dotenv==1.2.2"
 
 # Create a dedicated non-root user
 RUN groupadd --gid 10001 fuznex && \
@@ -14,6 +15,7 @@ RUN groupadd --gid 10001 fuznex && \
 # Copy application files with appropriate ownership
 COPY --chown=fuznex:fuznex ai/ ./ai/
 COPY --chown=fuznex:fuznex contracts/ ./contracts/
+COPY --chown=fuznex:fuznex camera/ ./camera/
 COPY --chown=fuznex:fuznex tests/ ./tests/
 
 # Run tests as a non-root user
